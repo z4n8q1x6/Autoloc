@@ -1,10 +1,13 @@
 package tn.esprit.autoloc.controller;
 
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Maintenance;
+import tn.esprit.autoloc.dto.MaintenanceRecherche;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -36,5 +39,12 @@ public class MaintenanceController {
     @DeleteMapping("/supprimerMaintenance/{id}")
     public void supprimerMaintenance(@PathVariable Long id) {
         maintenanceService.deleteMaintenance(id);
+    }
+
+    @GetMapping("/finEntre")
+    public List<MaintenanceRecherche> rechercherFinEntre(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate du,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate au) {
+        return maintenanceService.rechercherFinEntre(du, au);
     }
 }
