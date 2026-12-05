@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.AgenceRecherche;
 import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
@@ -65,5 +66,10 @@ public class IAgenceServiceImp implements IAgenceService {
         System.out.println("Le nombre total de agences = " + n);
         System.out.println("Heure et date = " + LocalDateTime.now());
         System.out.println("------------------------------------------");
+    }
+
+    @Override
+    public List<AgenceRecherche> rechercherParSuffixeNom(String nom) {
+        return agenceRepository.findByNomEndingWithIgnoreCase(nom);
     }
 }

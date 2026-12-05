@@ -3,6 +3,7 @@ package tn.esprit.autoloc.controller;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.dto.AgenceRecherche;
 import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.List;
@@ -43,5 +44,8 @@ public class AgenceController {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
     }
 
+    @GetMapping("/parSuffixeNom")
+    public List<AgenceRecherche> rechercherParSuffixeNom(@RequestParam String nom) {
+        return agenceService.rechercherParSuffixeNom(nom);
+    }
 }
-

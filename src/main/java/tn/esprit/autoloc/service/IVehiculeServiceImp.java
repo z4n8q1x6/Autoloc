@@ -3,11 +3,15 @@ package tn.esprit.autoloc.service;
 import lombok.AllArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.VehiculeRecherche;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -103,5 +107,74 @@ public class IVehiculeServiceImp implements IVehiculeService {
                 Rapport généré le      : %s
                 ==============================================
                 """, n, dateGeneration);
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherParCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherDisponibles() {
+        return vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherParMarqueContenant(String marque) {
+        return vehiculeRepository.findByMarqueContainingIgnoreCase(marque);
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherParPrefixeModele(String modele) {
+        return vehiculeRepository.findByModeleStartingWithIgnoreCase(modele);
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherTarifSuperieurA100() {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(BigDecimal.valueOf(100));
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherTarifInferieurA50() {
+        return vehiculeRepository.findByTarifJournalierLessThan(BigDecimal.valueOf(50));
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherTarifAuMoins80() {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(BigDecimal.valueOf(80));
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherDisponiblesParMarque(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherSuvOuBerline() {
+        return vehiculeRepository.findByCategorieOrCategorie(
+            CategorieVehicule.SUV,
+            CategorieVehicule.BERLINE);
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherParMarqueEtTarifInferieurA100(String marque) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(
+            marque,
+            BigDecimal.valueOf(100));
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherDisponiblesParTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<VehiculeRecherche> rechercherParTarifDecroissant() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 }
