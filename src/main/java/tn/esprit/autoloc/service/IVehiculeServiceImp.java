@@ -177,4 +177,13 @@ public class IVehiculeServiceImp implements IVehiculeService {
     public List<VehiculeRecherche> rechercherParTarifDecroissant() {
         return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
+
+    @Override
+    public List<VehiculeRecherche> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence).stream()
+                .map(v -> new VehiculeRecherche(v.getIdVehicule(), v.getImmatriculation(),
+                        v.getMarque(), v.getModele(), v.getCategorie(), v.getTarifJournalier(),
+                        v.getStatut()))
+                .toList();
+    }
 }

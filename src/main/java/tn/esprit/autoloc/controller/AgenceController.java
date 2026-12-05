@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.dto.AgenceRecherche;
+import tn.esprit.autoloc.dto.NombreVehiculesParAgence;
 import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.List;
@@ -47,5 +48,10 @@ public class AgenceController {
     @GetMapping("/parSuffixeNom")
     public List<AgenceRecherche> rechercherParSuffixeNom(@RequestParam String nom) {
         return agenceService.rechercherParSuffixeNom(nom);
+    }
+
+    @GetMapping("/nombreVehicules")
+    public List<NombreVehiculesParAgence> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
     }
 }

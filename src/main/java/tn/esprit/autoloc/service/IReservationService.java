@@ -21,4 +21,6 @@ public interface IReservationService {
     List<ReservationRecherche> rechercherDebutApres(LocalDate date);
 
     List<ReservationRecherche> rechercherFinAvant(LocalDate date);
+
+    List<ReservationRecherche> getReservationsByClient(Long idClient);
 }

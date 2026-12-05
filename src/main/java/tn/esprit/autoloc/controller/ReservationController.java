@@ -52,4 +52,9 @@ public class ReservationController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return reservationService.rechercherFinAvant(date);
     }
+
+    @GetMapping("/parClient/{idClient}")
+    public List<ReservationRecherche> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
 }

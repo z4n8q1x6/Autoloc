@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.dto.AgenceRecherche;
+import tn.esprit.autoloc.dto.NombreVehiculesParAgence;
 
 import java.util.List;
 
@@ -21,4 +22,6 @@ public interface IAgenceService {
     void suivreNombreAgences();
 
     List<AgenceRecherche> rechercherParSuffixeNom(String nom);
+
+    List<NombreVehiculesParAgence> countVehiculesByAgence();
 }

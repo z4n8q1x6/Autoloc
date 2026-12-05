@@ -3,6 +3,7 @@ package tn.esprit.autoloc.controller;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.NombreReservationsParClient;
 import tn.esprit.autoloc.service.IClientService;
 
 import java.util.List;
@@ -36,5 +37,10 @@ public class ClientController {
     @DeleteMapping("/supprimerClient/{id}")
     public void supprimerClient(@PathVariable Long id) {
         clientService.supprimerClient(id);
+    }
+
+    @GetMapping("/nombreReservations")
+    public List<NombreReservationsParClient> countReservationsByClient() {
+        return clientService.countReservationsByClient();
     }
 }

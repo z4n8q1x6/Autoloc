@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.AgenceRecherche;
+import tn.esprit.autoloc.dto.NombreVehiculesParAgence;
 import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
@@ -71,5 +72,13 @@ public class IAgenceServiceImp implements IAgenceService {
     @Override
     public List<AgenceRecherche> rechercherParSuffixeNom(String nom) {
         return agenceRepository.findByNomEndingWithIgnoreCase(nom);
+    }
+
+    @Override
+    public List<NombreVehiculesParAgence> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence().stream()
+                .map(ligne -> new NombreVehiculesParAgence(
+                        (Long) ligne[0], (String) ligne[1], (Long) ligne[2]))
+                .toList();
     }
 }

@@ -51,4 +51,6 @@ public interface IVehiculeService {
     List<VehiculeRecherche> rechercherDisponiblesParTarifCroissant();
 
     List<VehiculeRecherche> rechercherParTarifDecroissant();
+
+    List<VehiculeRecherche> getVehiculesByAgence(Long idAgence);
 }
